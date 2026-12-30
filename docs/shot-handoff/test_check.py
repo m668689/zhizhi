@@ -9,7 +9,7 @@ import unittest
 from check import check
 
 
-class HandoffTests(unittest.TestCase):
+class Example:
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -39,6 +39,8 @@ class HandoffTests(unittest.TestCase):
         self.plan.write_bytes(json.dumps(self.data).encode("utf-8"))
         return check(self.plan, expected)
 
+
+class HandoffTests(Example, unittest.TestCase):
     def test_repeatable_handoff_and_shared_asset(self):
         result = self.prepare()
         self.assertEqual(result["status"], "PREPARED")

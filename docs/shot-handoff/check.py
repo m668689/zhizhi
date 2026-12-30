@@ -56,7 +56,10 @@ def digest(path):
 
 
 def check(path, expected=None):
-    raw = path.read_bytes()
+    return check_bytes(path.read_bytes(), path.parent, expected)
+
+
+def check_bytes(raw, directory, expected=None):
     plan = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_keys)
     if not isinstance(plan, dict) or type(plan.get("schema")) is not int or plan["schema"] != 1:
         raise ValueError("expected a schema 1 plan")
@@ -99,7 +102,7 @@ def check(path, expected=None):
                 used.add(ref)
 
     files = {}
-    payload = path.parent.resolve() / "payload"
+    payload = directory.resolve() / "payload"
     if not payload.is_dir() or payload.is_symlink() or payload.resolve() != payload:
         errors.append("need a local payload directory beside the plan")
     else:
@@ -113,6 +116,10 @@ def check(path, expected=None):
                 errors.append(f"{key}: missing, linked or empty local copy")
                 continue
             files[name] = digest(item)
+            if "sha256" in asset:
+                expected_file = asset["sha256"]
+                if not text(expected_file) or expected_file.lower() != files[name]:
+                    errors.append(f"{key}: file differs from registered SHA-256")
         if any(item.name not in files for item in payload.iterdir()):
             errors.append("unlisted or invalid entries in payload")
 
