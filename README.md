@@ -81,6 +81,7 @@ see [Teardown request](docs/teardown-request.md).
 - [Handover notes](docs/handover.md)
 - [Production workflow](docs/workflow.md)
 - [Workbench & workflow help request](docs/workbench-workflow.md) — five spaces, shot-table fields, gates, timers, 12 known loopholes; how to optimize, how to run it, what did we miss? ([data JSON](docs/workbench-data.json))
+- [Shot handoff pilot](docs/shot-handoff/README.md) — a partial ZZ-002 template and an offline check for shared shot and asset IDs, file changes and narration timing.
 
 ## License / notes
 

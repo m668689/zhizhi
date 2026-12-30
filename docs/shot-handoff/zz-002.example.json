@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "episode": "ZZ-002",
+  "revision": 1,
+  "inventory_complete": false,
+  "voice_asset": null,
+  "voice_sha256": null,
+  "assets": [
+    {"id": "A001", "file": null, "url": null, "rights": "pending"},
+    {"id": "A002", "file": null, "url": null, "rights": "pending"},
+    {"id": "A003", "file": null, "url": null, "rights": "pending"},
+    {"id": "A004", "file": null, "url": null, "rights": "pending"},
+    {"id": "A005", "file": null, "url": null, "rights": "pending"},
+    {"id": "A006", "file": null, "url": null, "rights": "pending"},
+    {"id": "A007", "file": null, "url": null, "rights": "pending"},
+    {"id": "A008", "file": null, "url": null, "rights": "pending"},
+    {"id": "A009", "file": null, "url": null, "rights": "pending"},
+    {"id": "A010", "file": null, "url": null, "rights": "pending"}
+  ],
+  "shots": [
+    {
+      "id": "S008",
+      "decision": null,
+      "source": null,
+      "anchor": null,
+      "assets": [],
+      "ms": null,
+      "cue": null,
+      "host_action": null,
+      "subtitle": null,
+      "placeholder": true
+    },
+    {
+      "id": "S010",
+      "decision": null,
+      "source": null,
+      "anchor": null,
+      "assets": [],
+      "ms": null,
+      "cue": null,
+      "host_action": null,
+      "subtitle": null,
+      "placeholder": true
+    }
+  ]
+}
