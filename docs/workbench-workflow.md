@@ -131,6 +131,28 @@ pushed us to write this down):
     retention/completion data feeding topic scoring or pacing
     rules. "Good" is currently reviewer opinion.
 
+## Try a small retention review in space 5
+
+Download [opening-review.html](opening-review.html) and open the saved file
+in a browser. The worksheet is in Chinese and runs offline. **查看模拟案例**
+shows a read-only example. It does not save entries or publish anything.
+
+1. Before showing either 20-second cut, write down the single change
+   and what counts as a correct judgment on a fresh example. Randomly
+   assign each new viewer to one cut. Let them stop freely and offer
+   everyone the same follow-up, including those who stopped early.
+   Record anonymous ID, A/B, watched to the end (1/0), correct (1/0/NA).
+   In the demo, A has 3/3 finishes but only 1/2 correct and one missing
+   response. Ask where the explanation broke down before picking a cut.
+2. After release, keep separate 24-hour and 7-day snapshots. Use the
+   same cohort of starts for both counts. Mark unavailable or incompatible
+   metrics NA. Paste shot times from that exact export. At 12.5 seconds
+   the demo selects S02, the shot starting at the cut. Review its lead-in
+   too. A drop alone cannot identify its cause.
+3. On Monday, paste the summary and one change to retest into space 5.
+   Keep the raw rows separately. Leave the original five-dimension score
+   intact and compare its prediction with later, comparable episodes.
+
 ## Questions for helpers
 
 1. What is the **minimum viable shared shot-table schema** for a

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>知知 · 开场与留存复盘</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: auto; padding: 32px 20px; max-width: 1040px; font: 16px/1.65 system-ui,sans-serif;
+         background: #f4f6f1; color: #163932 }
+  header, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+  header { justify-content: space-between; margin-bottom: 24px }
+  h1, h2, p { margin: 0 }
+  h1 { font-size: 1.65rem }
+  h2 { font-size: 1.1rem }
+  small, p { color: #48665e; font-size: .9rem }
+  small { font-weight: 600; letter-spacing: .08em }
+  main { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin: 16px 0 }
+  section, aside { min-width: 0; padding: 22px; border: 1px solid #dae3dc; border-radius: 14px; background: white }
+  aside { background: #e2f0e8 }
+  label { display: block; margin: 15px 0 0; font-weight: 600; font-size: .94rem }
+  input, textarea, select, button { font: inherit; border: 1px solid #97afa6; border-radius: 7px;
+                                   padding: 8px 12px; background: white; color: inherit }
+  input, textarea, select { display: block; width: 100%; margin: 4px 0; font-weight: 400 }
+  textarea { resize: vertical; font: 15px/1.55 ui-monospace,monospace }
+  button { cursor: pointer; font-weight: 600 }
+  button[aria-pressed=true], #copy { background: #155c4c; color: white; border-color: #155c4c }
+  button:disabled { opacity: .72; cursor: default }
+  #copy { margin-top: 10px }
+  #example[aria-pressed=true], #warning { background: #fff0c7; color: #714400 }
+  #warning { padding: 8px 12px; margin: 12px 0 }
+  #report { white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0; line-height: 1.85 }
+  .error { color: #95321e }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr } section, aside { padding: 16px } }
+</style>
+<header>
+  <div><small>知知　/　空间 5　 ·　周一 10:00</small><h1>开场与留存复盘</h1></div>
+  <button id="example" aria-pressed="false">查看模拟案例</button>
+</header>
+<nav aria-label="复盘阶段">
+  <button id="pilot" aria-pressed="true">01　开场试映</button>
+  <button id="live" aria-pressed="false">02　发布后留存</button>
+</nav>
+<p id="warning" hidden>只读模拟数据，不能用作真实记录。退出案例会恢复你的输入。</p>
+<main>
+  <section id="pilotFields">
+    <h2>看完了，也学会了吗？</h2>
+    <p>两版都剪成 20 秒，只改一处。把新观众随机分组，每人只看一版，允许随时停。给提前停止的人也出同一道新题。</p>
+    <label>实验编号、A / B 版本和唯一改动
+      <input id="trial" placeholder="集号、两个剪辑版本、只改哪一处">
+    </label>
+    <label>看片前定好新题的答对标准
+      <input id="criterion" placeholder="例如，换一条引文后主动核对作者和年份">
+    </label>
+    <label>匿名编号　组别　看满 20 秒　新题答对
+      <textarea id="people" rows="5" spellcheck="false" placeholder="每人一行，如 P01 A 1 0"></textarea>
+    </label>
+    <p>用空格、制表符或英文逗号分列。1 表示是，0 表示否，新题没作答填 NA。不要填姓名。</p>
+  </section>
+  <section id="liveFields" hidden>
+    <h2>掉点落在哪个镜头？</h2>
+    <p>每次只记一个发布版本、平台、流量来源和观察窗口。只填同一批起播中去重后的计数。</p>
+    <label>发布版 ID（含集号和剪辑版本）<input id="cut" placeholder="不可含空格，如 E01-v3"></label>
+    <label>平台、流量来源、起播口径<input id="source" placeholder="按平台原定义填写"></label>
+    <label>发布后累计时长<select id="period"><option>24 小时</option><option>7 天</option></select></label>
+    <label>有效起播　看到 10 秒　完播<input id="counts" placeholder="缺项或分母不同填 NA，如 200 120 NA"></label>
+    <p>只适用于至少 10 秒的成片。平台只有百分比时保留原报表，别反推人数。</p>
+    <label>最大掉点（秒，可留空）<input id="drop" inputmode="decimal" placeholder="从片头算，例 12.5"></label>
+    <label>发布版 ID　镜号　起始秒　结束秒
+      <textarea id="shots" rows="3" spellcheck="false" placeholder="按时间排序，每镜一行，如 E01-v3 S02 10 18"></textarea>
+    </label>
+    <p>从成片时间线粘贴，可只填掉点附近的镜头。起点算入本镜，终点归下一镜。</p>
+  </section>
+  <aside>
+    <h2>空间 5 · 复盘摘要</h2>
+    <div id="report" role="status"></div>
+    <label>下一轮只改一件事<input id="next" placeholder="写下一个可复测的假设"></label>
+    <button id="copy">复制摘要和下一步</button>
+    <p id="notice" role="status"></p>
+  </aside>
+</main>
+<p>离线使用，不上传，不自动保存。关闭前把摘要贴到空间 5，原始记录另存。两次自然发布不能代替随机分组。</p>
+<script>
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const demo = {
+    trial: 'DEMO-1　A 先提问 / B 先给答案，其他内容一致',
+    criterion: '换一条引文，能主动核对作者和年份',
+    people: 'P01 A 1 1\nP02 A 1 0\nP03 A 1 NA\nP04 B 1 1\nP05 B 0 1\nP06 B 1 0',
+    cut: 'DEMO-v2', source: '模拟平台 / 推荐 / 每人首次有效起播', period: '24 小时',
+    counts: '200 120 50', drop: '12.5', shots: 'DEMO-v2 S01 0 12.5\nDEMO-v2 S02 12.5 20'
+  };
+  let preview = false;
+  let stage = 'pilot';
+  const draft = {pilot: '', live: ''};
+  const value = id => $(id).value.trim();
+  const columns = row => row.trim().split(/\s*,\s*|\s+/);
+  const rows = id => value(id).split(/\r?\n/).filter(line => line.trim());
+  const seconds = s => /^\d+(?:\.\d+)?$/.test(s) && Number.isFinite(Number(s));
+  function check(ok, message) { if (!ok) throw new Error(message); }
+
+  function pilotReport() {
+    if (!value('people')) return '';
+    check(value('trial') && value('criterion'), '请先写明两版的差别和答对标准。');
+    const seen = new Set();
+    const groups = {A: [], B: []};
+    for (const row of rows('people')) {
+      const [id, arm, watched, correct, extra] = columns(row);
+      check(id && ['A','B'].includes(arm) && ['0','1'].includes(watched) &&
+            ['0','1','NA'].includes(correct) && extra === undefined, '请核对试映记录：' + row);
+      check(!seen.has(id), '编号重复，请确认每人只看一版：' + id);
+      seen.add(id);
+      groups[arm].push({watched, correct});
+    }
+    const lines = [value('trial'), '答对标准 · ' + value('criterion')];
+    for (const [arm, group] of Object.entries(groups)) {
+      const n = group.length;
+      if (!n) { lines.push(arm + ' 组暂无记录'); continue; }
+      const watched = group.filter(p => p.watched === '1').length;
+      const correct = group.filter(p => p.correct === '1').length;
+      const answered = group.filter(p => p.correct !== 'NA').length;
+      const result = answered ? correct + '/' + answered : 'NA';
+      lines.push(arm + ' 组 · 看满 20 秒 ' + watched + '/' + n +
+        '，答对/作答 ' + result + '，未答 ' + (n - answered) + ' 人');
+    }
+    lines.push('先查提前退出和未答原因。小样本只找误解，不据此选胜者或改选题权重。');
+    return lines.join('\n\n');
+  }
+
+  function liveReport() {
+    if (!value('counts')) return '';
+    const cut = value('cut');
+    check(/^[^,\s]+$/.test(cut) && value('source'), '请补全发布版 ID、平台、来源和起播口径。');
+    const cells = columns(value('counts'));
+    const count = s => /^\d+$/.test(s) && Number.isSafeInteger(Number(s));
+    check(cells.length === 3 && count(cells[0]) && cells.every(s => count(s) || s === 'NA'),
+          '请填三列非负整数。起播数必填，另两列缺失可用 NA。');
+    const [starts, ten, end] = cells.map(s => s === 'NA' ? null : Number(s));
+    check((ten === null || ten <= starts) && (end === null || end <= (ten ?? starts)),
+          '人数不一致，请核对计数与分母。');
+    const rate = n => !starts || n === null ? 'NA' : n + '/' + starts + '（' + (100*n/starts).toFixed(1) + '%）';
+    const lines = [cut + ' · ' + value('source') + ' · ' + value('period'),
+      '有效起播 ' + starts + '，10 秒留存 ' + rate(ten) + '，完播 ' + rate(end)];
+    if (value('drop')) {
+      check(starts && seconds(value('drop')), '有起播时才能填写掉点，请用非负秒数。');
+      const t = Number(value('drop'));
+      let previousEnd = 0;
+      let found = '';
+      for (const row of rows('shots')) {
+        const [version, shot, a, b, extra] = columns(row);
+        check(version === cut, '镜头表与发布版不符：' + version);
+        check(shot && seconds(a) && seconds(b) && Number(a) >= previousEnd &&
+              Number(a) < Number(b) && extra === undefined, '请核对镜头顺序、重叠和起止时间：' + row);
+        if (Number(a) <= t && t < Number(b)) found = shot;
+        previousEnd = Number(b);
+      }
+      lines.push('掉点 ' + t + ' 秒 · ' + (found ? '复看 ' + found + ' 和前一镜，先核对承诺与证据出现的时间。'
+                                               : '未匹配，请补齐对应成片的镜头时间。'));
+    }
+    lines.push('单次掉点只能提示复看。分开保留各窗口，不相加，不直接归因。');
+    return lines.join('\n\n');
+  }
+  function render() {
+    $('notice').textContent = '';
+    $('report').classList.remove('error');
+    $('copy').disabled = true;
+    try {
+      const summary = stage === 'pilot' ? pilotReport() : liveReport();
+      const next = value('next') ? '\n\n下一步 · ' + value('next') : '';
+      $('report').textContent = summary ? (preview ? '【模拟演示】\n' : '') + summary + next
+                                       : '填写记录后在这里查看结果，也可以先看模拟案例。';
+      $('copy').disabled = !summary || preview;
+    } catch (error) {
+      $('report').classList.add('error');
+      $('report').textContent = error.message;
+    }
+  }
+
+  const saved = {};
+  function updateNext() {
+    $('next').disabled = preview;
+    $('next').value = preview ? (stage === 'pilot' ? '只改变揭晓时间，再用新题试一轮。'
+                                                 : '只把 S02 的证据卡提前两秒，再试映一次。') : draft[stage];
+  }
+  $('example').onclick = () => {
+    preview = !preview;
+    for (const [id, sample] of Object.entries(demo)) {
+      if (preview) saved[id] = $(id).value;
+      $(id).value = preview ? sample : saved[id];
+      $(id).disabled = preview;
+    }
+    $('warning').hidden = !preview;
+    $('example').setAttribute('aria-pressed', String(preview));
+    $('example').textContent = preview ? '退出案例' : '查看模拟案例';
+    updateNext();
+    render();
+  };
+  for (const tab of ['pilot', 'live']) {
+    $(tab).onclick = () => {
+      stage = tab;
+      for (const id of ['pilot', 'live']) {
+        $(id).setAttribute('aria-pressed', String(stage === id));
+        $(id + 'Fields').hidden = stage !== id;
+      }
+      updateNext();
+      render();
+    };
+  }
+  $('next').oninput = () => { draft[stage] = value('next'); };
+  document.querySelector('main').addEventListener('input', render);
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('report').textContent);
+      $('notice').textContent = '已复制，可粘贴到空间 5。';
+    } catch {
+      window.getSelection().selectAllChildren($('report'));
+      $('notice').textContent = '浏览器限制了剪贴板，请手动复制已选内容。';
+    }
+  };
+  render();
+</script>
+</html>
