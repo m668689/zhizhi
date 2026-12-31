@@ -1,0 +1,15 @@
+{
+  "shot_id": "DEMO-S08",
+  "viewer_judgment": "语气自信就可以引用吗？",
+  "voice_inputs": {
+    "approved": null,
+    "word_marks": null,
+    "lip_sync": null,
+    "actions": null
+  },
+  "narration_ms": [100, 2300],
+  "marks": [["自信", 300], ["自信", 1450]],
+  "cues": [
+    {"word": "自信", "occurrence": 2, "gesture_peak_ms": 1400, "reveal_ms": 1450}
+  ]
+}
