@@ -1,0 +1,6 @@
+event_id,kind,source_at,primary_url,anchor,verified_at
+A,news,2027-01-02T10:00+08:00,https://example.org/a,para 2,2027-01-02T10:00+08:00
+A,news,2027-01-04T09:00+08:00,https://example.org/a,para 2,
+B,release,2027-01-01T09:00+08:00,https://example.org/b,section 1,2027-01-01T10:00+08:00
+C,news,2027-01-04T09:00+08:00,C:/tmp/report.pdf,section 4,
+D,evergreen,2026-12-30T10:00+08:00,https://example.org/d,para 3,
