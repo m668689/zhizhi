@@ -124,12 +124,49 @@ pushed us to write this down):
     instead of renaming and dropped the five-dimension main view.
     Feature-parity verification is a manual checklist; space data
     export/backup story is unclear.
+    [Compare snapshots before switching over](#check-a-rebuild).
 11. **Publish gate is human-only.** Owner confirmation + AI
     declaration intercept works, but nothing verifies the
     declaration was actually ticked on the platform afterwards.
 12. **No analytics feedback loop.** No A/B opening test, no
     retention/completion data feeding topic scoring or pacing
     rules. "Good" is currently reviewer opinion.
+
+## Check a rebuild
+
+Keep a known-good export before renaming or rebuilding. Restore into a
+copy with timers paused, then export the copy independently. Keep both
+files local. From the repository root, run the [read-only checker](workbench-check/check_rebuild.py)
+with Python 3.9+ (standard library only).
+
+```sh
+python -B docs/workbench-check/check_rebuild.py before.json after.json
+```
+
+Use the [snapshot format](workbench-data.json). Keep the same logical
+space IDs 1–5 in both exports, even when the display order changes.
+Preserve every row, including duplicates. Each row needs `id`, `name`
+and `job`. Include `timer` only for scheduled spaces. The checker compares
+job and timer text by ID, checks the order of `human_gates` and looks for
+one `owner confirmation + AI declaration` stage before `publish` in each
+`pipeline`. A new name on the same ID is reported as `RENAME`.
+
+The public snapshot does not record the five-dimension main view.
+If available, add a `main_view` string to space 3 in each local export.
+Derive it from the actual default view, ordered columns and filters,
+for example `"main_view": "scores|D1,D2,D3,D4,D5|active"`. If unknown,
+leave it out. Never copy the old value into the new export to pass a check.
+
+| Exit | Meaning | Next step |
+|---|---|---|
+| 0 | `MATCH` for recorded fields | Open the live view, check permissions and verify timer ownership. |
+| 1 | `DIFF` including missing or duplicate spaces | Resolve the differences first. Also follow any `REVIEW` message. |
+| 2 | Invalid input or incomplete baseline | Fix the export and rerun. |
+| 3 | `REVIEW` with no other differences | Check the main view manually. Comparing the public file to itself gives this result. |
+
+The tool cannot see platform IDs, actual approvals or running jobs.
+Stop the old timers before starting their replacements. Run the offline
+tests with `python -B -m unittest discover -s docs/workbench-check -v`.
 
 ## Questions for helpers
 
